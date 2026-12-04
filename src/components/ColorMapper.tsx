@@ -11,25 +11,25 @@ interface ColorMapperProps {
 // Preset color palettes
 const PRESETS = [
   {
-    name: 'Cyber Neon',
+    name: 'Neon vibrante',
     icon: Flame,
     colors: ['#FF007F', '#00F5FF', '#9B51E0', '#FFCC00', '#10B981'],
     bg: 'from-pink-500/10 to-cyan-500/10 border-pink-500/20 text-pink-300',
   },
   {
-    name: 'Retro Sunset',
+    name: 'Pôr do sol retrô',
     icon: Compass,
     colors: ['#FE3B6F', '#FF5E36', '#FFAE33', '#4A154B', '#FFD166'],
     bg: 'from-orange-500/10 to-purple-500/10 border-orange-500/20 text-orange-300',
   },
   {
-    name: 'Sweet Pastel',
+    name: 'Tons pastel',
     icon: Sparkles,
     colors: ['#FFB7B2', '#FFDAC1', '#E2F0CB', '#B5EAD7', '#C7CEEA'],
     bg: 'from-teal-500/10 to-indigo-500/10 border-teal-500/20 text-teal-300',
   },
   {
-    name: 'Earthy Forest',
+    name: 'Floresta',
     icon: Paintbrush,
     colors: ['#2C5E3B', '#8FBC8F', '#D2B48C', '#556B2F', '#E6C229'],
     bg: 'from-emerald-500/10 to-yellow-500/10 border-emerald-500/20 text-emerald-300',
@@ -114,10 +114,10 @@ export default function ColorMapper({
           <div>
             <h3 className="text-base font-semibold text-slate-200 font-display flex items-center gap-2">
               <Paintbrush className="h-4 w-4 text-violet-400" />
-              Combinations Dashboard
+              Painel de combinações
             </h3>
             <p className="text-xs text-slate-400 mt-1">
-              Add alternative colors to multiply the output options.
+              Adicione cores alternativas para criar mais combinações.
             </p>
           </div>
           <button
@@ -125,14 +125,14 @@ export default function ColorMapper({
             className="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-400 hover:text-white bg-slate-950/60 hover:bg-slate-950 border border-slate-800 rounded-lg transition-all self-start md:self-auto"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            Reset all to Default
+            Restaurar cores originais
           </button>
         </div>
 
         {/* Global Preset Buttons */}
         <div>
           <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase block mb-2">
-            Quick Multi-Color Presets
+            Paletas prontas
           </span>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {PRESETS.map((preset) => {
@@ -167,10 +167,10 @@ export default function ColorMapper({
         {/* Info stats */}
         <div className="p-3 bg-slate-950/40 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
           <span className="text-slate-400">
-            Detected Colors: <span className="font-bold text-slate-200">{detectedColors.length}</span>
+            Cores detectadas: <span className="font-bold text-slate-200">{detectedColors.length}</span>
           </span>
           <span className="text-slate-400">
-            Combinations count:{" "}
+            Combinações:{" "}
             <span
               className={`font-extrabold font-mono text-sm ${
                 totalCombinations > 100
@@ -187,7 +187,7 @@ export default function ColorMapper({
 
         {totalCombinations > 500 && (
           <div className="p-3 bg-red-950/20 border border-red-900/30 text-red-300 rounded-xl text-xs flex gap-2">
-            <span className="font-bold">Warning:</span> Combinations exceed the 500 cap. Only the first 500 will be generated. Reduce alternatives to stay within limits.
+            <span className="font-bold">Atenção:</span> O limite é de 500 combinações. Apenas as primeiras 500 serão geradas. Reduza as alternativas para ficar dentro do limite.
           </div>
         )}
       </div>
@@ -195,7 +195,7 @@ export default function ColorMapper({
       {/* Colors Grid list */}
       <div className="space-y-4">
         <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-          Color Mapping List
+          Mapeamento de cores
         </h4>
         
         {detectedColors.map((color, index) => {
@@ -248,7 +248,7 @@ export default function ColorMapper({
                         <button
                           onClick={() => removeAlternativeColor(color, altColor)}
                           className="p-0.5 rounded text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-colors"
-                          title="Remove color option"
+                          title="Remover opção de cor"
                         >
                           <X className="h-3 w-3" />
                         </button>
@@ -262,7 +262,7 @@ export default function ColorMapper({
                   <button
                     onClick={() => setActivePicker(activePicker === color ? null : color)}
                     className="w-7 h-7 flex items-center justify-center border-r border-slate-800 hover:bg-slate-900 transition-colors"
-                    title="Choose from color picker"
+                    title="Escolher uma cor"
                   >
                     <div
                       className="w-3.5 h-3.5 rounded-full border border-white/20"
@@ -281,7 +281,7 @@ export default function ColorMapper({
                         addAlternativeColor(color, inputVal);
                       }
                     }}
-                    placeholder="Hex code..."
+                    placeholder="Código hex..."
                     className="w-20 px-2 py-1 text-xs bg-transparent text-slate-200 focus:outline-none font-mono"
                   />
 

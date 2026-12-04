@@ -34,12 +34,12 @@ export default function UploadZone({ onSvgLoaded, svgContent, fileName, onClear 
         if (text && text.includes('<svg')) {
           onSvgLoaded(text, file.name);
         } else {
-          setError("File doesn't look like a valid SVG.");
+          setError("O arquivo não parece ser um SVG válido.");
         }
       };
       reader.readAsText(file);
     } else {
-      setError("Please upload an SVG file (.svg format only).");
+      setError("Envie um arquivo SVG (somente formato .svg).");
     }
   };
 
@@ -61,11 +61,11 @@ export default function UploadZone({ onSvgLoaded, svgContent, fileName, onClear 
   const handlePasteSubmit = () => {
     if (pasteValue.trim() && pasteValue.includes('<svg')) {
       setError(null);
-      onSvgLoaded(pasteValue, 'pasted-svg.svg');
+      onSvgLoaded(pasteValue, 'svg-colado.svg');
       setPasteValue('');
       setShowPasteArea(false);
     } else {
-      setError("Invalid SVG string. Make sure it contains an <svg> tag.");
+      setError("Código SVG inválido. Verifique se ele contém uma tag <svg>.");
     }
   };
 
@@ -89,7 +89,7 @@ export default function UploadZone({ onSvgLoaded, svgContent, fileName, onClear 
         <div className="mb-4 p-4 bg-red-500/10 border border-red-500/20 text-red-300 rounded-xl flex items-start gap-3 animate-fade-in">
           <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
           <div>
-            <p className="font-semibold text-sm">Upload Error</p>
+            <p className="font-semibold text-sm">Erro no envio</p>
             <p className="text-xs text-red-300/80">{error}</p>
           </div>
         </div>
@@ -103,6 +103,10 @@ export default function UploadZone({ onSvgLoaded, svgContent, fileName, onClear 
             onDragLeave={handleDrag}
             onDrop={handleDrop}
             onClick={triggerFileInput}
+            role="button"
+            tabIndex={0}
+            aria-label="Selecionar arquivo SVG"
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerFileInput(); } }}
             className={`glass-panel glass-panel-hover group relative flex flex-col items-center justify-center p-8 md:p-12 border-2 border-dashed cursor-pointer transition-all duration-300 ${
               isDragActive
                 ? 'border-violet-500 bg-violet-950/20 scale-[1.01]'
@@ -121,11 +125,11 @@ export default function UploadZone({ onSvgLoaded, svgContent, fileName, onClear 
               <UploadCloud className="h-8 w-8 text-slate-400 group-hover:text-violet-400 transition-colors duration-300" />
             </div>
 
-            <h3 className="mt-5 text-lg font-semibold text-slate-200 font-display">Upload SVG Image</h3>
+            <h3 className="mt-5 text-lg font-semibold text-slate-200 font-display">Envie uma imagem SVG</h3>
             <p className="mt-1 text-sm text-slate-400 text-center max-w-xs">
-              Drag & drop your file here, or <span className="text-violet-400 font-medium hover:text-violet-300 transition-colors">browse files</span>.
+              Arraste e solte seu arquivo aqui ou <span className="text-violet-400 font-medium hover:text-violet-300 transition-colors">selecione um arquivo</span>.
             </p>
-            <span className="mt-3 text-xs text-slate-500">Supports standard Vector graphics (.svg)</span>
+            <span className="mt-3 text-xs text-slate-500">Compatível com arquivos vetoriais SVG (.svg)</span>
           </div>
 
           <div className="flex justify-center">
@@ -134,7 +138,7 @@ export default function UploadZone({ onSvgLoaded, svgContent, fileName, onClear 
               className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-400 bg-slate-900/40 hover:bg-slate-900/80 border border-slate-800 hover:border-slate-700 rounded-lg transition-all"
             >
               <Code className="h-3.5 w-3.5" />
-              {showPasteArea ? 'Hide Raw Input' : 'Paste SVG Code'}
+              {showPasteArea ? 'Ocultar campo de código' : 'Colar código SVG'}
             </button>
           </div>
 
@@ -152,13 +156,13 @@ export default function UploadZone({ onSvgLoaded, svgContent, fileName, onClear 
                   onClick={() => setShowPasteArea(false)}
                   className="px-3.5 py-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors"
                 >
-                  Cancel
+                  Cancelar
                 </button>
                 <button
                   onClick={handlePasteSubmit}
                   className="px-3.5 py-1.5 text-xs font-semibold text-white bg-violet-600 hover:bg-violet-500 rounded-lg shadow-lg hover:shadow-violet-600/10 transition-all"
                 >
-                  Load Code
+                  Carregar código
                 </button>
               </div>
             </div>
@@ -184,7 +188,7 @@ export default function UploadZone({ onSvgLoaded, svgContent, fileName, onClear 
                 <CheckCircle className="h-4 w-4 text-emerald-400 shrink-0" />
               </div>
               <p className="text-xs text-slate-400 mt-1">
-                Size: <span className="font-semibold text-slate-300">{formatFileSize(svgByteSize)}</span>
+                Tamanho: <span className="font-semibold text-slate-300">{formatFileSize(svgByteSize)}</span>
               </p>
             </div>
           </div>
@@ -194,7 +198,7 @@ export default function UploadZone({ onSvgLoaded, svgContent, fileName, onClear 
             className="flex items-center gap-2 px-4 py-2 bg-slate-950/60 hover:bg-red-500/10 border border-slate-800 hover:border-red-500/20 text-slate-400 hover:text-red-400 text-xs font-semibold rounded-xl transition-all w-full md:w-auto justify-center"
           >
             <Trash2 className="h-3.5 w-3.5" />
-            Upload Different SVG
+            Enviar outro SVG
           </button>
         </div>
       )}

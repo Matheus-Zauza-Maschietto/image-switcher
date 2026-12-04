@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-display: "Inter", "Segoe UI", Arial, sans-serif;
   
   --color-glass-dark: rgba(15, 23, 42, 0.65);
   --color-glass-border: rgba(255, 255, 255, 0.08);
@@ -63,4 +63,70 @@
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
   background-color: #0f172a;
+}
+
+@theme {
+  --color-slate-950: #0c0b10;
+  --color-slate-900: #21182e;
+  --color-slate-800: #352844;
+  --color-slate-700: #51435f;
+  --color-slate-600: #a69bb7;
+  --color-slate-500: #b6aaca;
+  --color-slate-400: #b6aaca;
+  --color-slate-200: #eee8ff;
+  --color-violet-600: #895ee6;
+  --color-violet-500: #9f75ff;
+  --color-violet-400: #b99bff;
+  --color-violet-300: #d4c3ff;
+}
+body { background-image: radial-gradient(circle at 15% 15%, rgba(167,131,247,.12), transparent 40%), radial-gradient(circle at 90% 80%, rgba(203,255,108,.05), transparent 40%); background-color: #100e18; }
+.brand-wordmark { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; letter-spacing: -.06em; color: #eee8ff; white-space: nowrap; }
+.brand-wordmark span { color: #a783f7; }
+.text-gradient { background-image: linear-gradient(100deg, #eee8ff, #a783f7); }
+.checkerboard-bg { background-color: rgba(20, 20, 22, 0.85); background-image: linear-gradient(45deg, rgba(145, 145, 145, 0.35) 25%, transparent 25%), linear-gradient(-45deg, rgba(145, 145, 145, 0.35) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(145, 145, 145, 0.35) 75%), linear-gradient(-45deg, transparent 75%, rgba(145, 145, 145, 0.35) 75%); }
+
+/* Área de trabalho BrandExport */
+body { background: #0c0b10; color: #f7f5ff; }
+header { background: #0c0b10db !important; }
+.header-caption { color: #aaa2b9; font-size: .8rem; }
+.section-kicker { color: #9f75ff; font-size: .68rem; font-weight: 800; letter-spacing: .13em; }
+.workspace-start { width: 100%; max-width: 1080px; margin: 2.5rem auto 5rem; }
+.workspace-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+.workspace-heading h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.1; margin: .6rem 0; }
+.workspace-heading h2 span { color: #9f75ff; }
+.workspace-heading p, .workspace-panel-heading p { color: #b4acc2; font-size: .95rem; line-height: 1.6; }
+.workspace-formats { flex-shrink: 0; color: #a9a0b8; font-size: .62rem; font-weight: 700; letter-spacing: .08em; }
+.workspace-formats div { display: flex; gap: .4rem; margin-top: .6rem; }
+.workspace-formats b { color: #d8c9f5; border: 1px solid #55416d; background: #2c203e; border-radius: .4rem; padding: .45rem .65rem; font-size: .65rem; }
+.workspace-grid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 1.25rem; align-items: start; }
+.upload-panel, .workspace-guide { background: #17141f; border: 1px solid #393045; border-radius: 1.1rem; padding: 1.6rem; }
+.workspace-panel-heading { margin-bottom: 1.3rem; }
+.workspace-panel-heading h3, .workspace-guide h3 { color: #f5f2ff; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin: .4rem 0; }
+.upload-panel .glass-panel { background: #201b2a; border-color: #685484; box-shadow: none; }
+.upload-panel .glass-panel-hover:hover, .upload-panel .glass-panel:focus-visible { border-color: #a783f7; outline: 2px solid #a783f7; outline-offset: 3px; }
+.upload-panel .glass-panel span.text-violet-400 { color: #d5ff7b; }
+.workspace-guide h3 { margin: 0 0 1.5rem; }
+.guide-step { display: flex; gap: .85rem; padding: 0 0 1.3rem; }
+.guide-step:last-child { padding-bottom: 0; }
+.guide-step > span { display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: .5rem; color: #c8adff; background: #2a1e3c; font-size: .7rem; font-weight: 800; }
+.guide-step strong { color: #f5f2ff; font-size: .85rem; }
+.guide-step p { color: #ada4bb; font-size: .78rem; line-height: 1.5; margin-top: .25rem; }
+.export-action { background: #d5ff78; color: #141217; border-radius: 9px; box-shadow: 0 6px 32px #b3ef3320; }
+.export-action:not(:disabled):hover { background: #e4ffa8; transform: translateY(-3px); }
+.glass-panel { box-shadow: none; }
+@media (max-width: 767px) { .workspace-start { margin: 1rem auto 3rem; }.workspace-heading { align-items: start; flex-direction: column; gap: 1.25rem; }.workspace-grid { grid-template-columns: 1fr; }.header-caption { display: none; }.upload-panel, .workspace-guide { padding: 1.2rem; } }
+input::placeholder, textarea::placeholder { color: #b6aaca; opacity: 1; }
+
+/* Superfícies dos painéis da ferramenta */
+.glass-panel { background-color: #28262e; }
+
+/* Padrões compartilhados com a landing page */
+.brand-wordmark { font-size: 24px; font-weight: 800; letter-spacing: -1.2px; color: #f7f5ff; }
+.brand-wordmark span { color: #9f75ff; }
+.workspace-heading p, .workspace-panel-heading p, .guide-step p, .header-caption { color: #b6b3c4; }
+.upload-panel, .workspace-guide, .glass-panel { border-color: #ffffff19; border-radius: 22px; }
+.upload-panel, .workspace-guide { background-color: #191621; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #d5ff78;
+  outline-offset: 4px;
 }
