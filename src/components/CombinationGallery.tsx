@@ -25,7 +25,7 @@ export default function CombinationGallery({
   toggleSelectAll,
   onIndividualDownload,
 }: CombinationGalleryProps) {
-  const [currentPage, setCurrentPage] = useState(1);
+  const [requestedPage, setCurrentPage] = useState(1);
   const [previewItem, setPreviewItem] = useState<SvgVariation | null>(null);
 
   if (variations.length === 0) {
@@ -38,6 +38,7 @@ export default function CombinationGallery({
 
   // Pagination calculation
   const totalPages = Math.ceil(variations.length / ITEMS_PER_PAGE);
+  const currentPage = Math.min(requestedPage, totalPages);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const paginatedItems = variations.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 

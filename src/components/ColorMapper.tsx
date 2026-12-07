@@ -1,5 +1,6 @@
 import { Plus, X, Paintbrush, RotateCcw, Flame, Sparkles, Compass } from 'lucide-react';
 import { useState } from 'react';
+import { MAX_COMBINATIONS } from '../utils/colorCombinations';
 
 interface ColorMapperProps {
   detectedColors: string[];
@@ -117,7 +118,9 @@ export default function ColorMapper({
               Painel de combinações
             </h3>
             <p className="text-xs text-slate-400 mt-1">
-              Adicione cores alternativas para criar mais combinações.
+              {detectedColors.length > 1
+                ? 'A paleta do SVG é combinada automaticamente ao carregar. Você também pode adicionar outras cores.'
+                : 'Adicione cores alternativas para criar mais combinações.'}
             </p>
           </div>
           <button
@@ -174,20 +177,20 @@ export default function ColorMapper({
             <span
               className={`font-extrabold font-mono text-sm ${
                 totalCombinations > 100
-                  ? totalCombinations > 500
+                  ? totalCombinations > MAX_COMBINATIONS
                     ? 'text-red-400'
                     : 'text-amber-400'
                   : 'text-violet-400'
               }`}
             >
-              {totalCombinations}
+              {totalCombinations > MAX_COMBINATIONS ? `${MAX_COMBINATIONS}+` : totalCombinations}
             </span>
           </span>
         </div>
 
-        {totalCombinations > 500 && (
+        {totalCombinations > MAX_COMBINATIONS && (
           <div className="p-3 bg-red-950/20 border border-red-900/30 text-red-300 rounded-xl text-xs flex gap-2">
-            <span className="font-bold">Atenção:</span> O limite é de 500 combinações. Apenas as primeiras 500 serão geradas. Reduza as alternativas para ficar dentro do limite.
+            <span className="font-bold">Atenção:</span> Apenas as primeiras {MAX_COMBINATIONS} combinações serão geradas. Reduza as alternativas para ficar dentro do limite.
           </div>
         )}
       </div>

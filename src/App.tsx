@@ -7,6 +7,7 @@ import ColorMapper from './components/ColorMapper';
 import CombinationGallery from './components/CombinationGallery';
 import { extractColorsFromSvg, replaceColorsInSvg } from './utils/svgColorParser';
 import { convertSvgToRaster } from './utils/imageConverter';
+import { collectColorCombinations, MAX_COMBINATIONS } from './utils/colorCombinations';
 
 interface SvgVariation {
   id: string;
@@ -45,7 +46,7 @@ export default function App() {
     // Initialize map
     const initialMap: Record<string, string[]> = {};
     colors.forEach(col => {
-      initialMap[col] = [col];
+      initialMap[col] = [col, ...colors.filter(color => color !== col)];
     });
     setReplacementMap(initialMap);
   };
@@ -60,7 +61,6 @@ export default function App() {
     setSelectedIds(new Set());
   };
 
-  // Generate Cartesian Product of options
   const { variations, totalCombinations } = useMemo(() => {
     if (!svgContent || detectedColors.length === 0) {
       return { variations: [], totalCombinations: 0 };
@@ -69,27 +69,8 @@ export default function App() {
     // Collect arrays of choices
     const choices = detectedColors.map(color => replacementMap[color] || [color]);
 
-    // Compute Cartesian product
-    // Helper to calculate product
-    const getCartesian = (arrays: string[][]): string[][] => {
-      return arrays.reduce<string[][]>(
-        (acc, val) => acc.flatMap(d => val.map(e => [...d, e])),
-        [[]]
-      );
-    };
-
-    const combinations = getCartesian(choices);
-
-    // Filter out combinations that have duplicate colors (meaning two original colors map to the same replacement color)
-    const validCombinations = combinations.filter(
-      combo => new Set(combo).size === combo.length
-    );
-
-    const totalCount = validCombinations.length;
-
-    // Limit combinations to 500 for safety
-    const maxCombinations = Math.min(totalCount, 500);
-    const limitedCombos = validCombinations.slice(0, maxCombinations);
+    const validCombinations = collectColorCombinations(choices);
+    const limitedCombos = validCombinations.slice(0, MAX_COMBINATIONS);
 
     const generatedVariations = limitedCombos.map((combo, index) => {
       // Build replacement map for this variation
@@ -115,7 +96,7 @@ export default function App() {
 
     return {
       variations: generatedVariations,
-      totalCombinations: totalCount,
+      totalCombinations: validCombinations.length,
     };
   }, [svgContent, detectedColors, replacementMap, exportPrefix]);
 
